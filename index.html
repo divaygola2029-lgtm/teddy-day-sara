@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Chocolate Day Sara 🍫</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    height:100vh;
+    overflow:hidden;
+}
+
+.container{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    font-family:'Pacifico', cursive;
+    color:white;
+    font-size:2.7rem;
+    text-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.photo{
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    border:6px solid white;
+    overflow:hidden;
+    margin:20px 0;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    animation:float 3s ease-in-out infinite;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+.subtitle{
+    color:white;
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* Chocolate rain */
+
+.choco{
+    position:fixed;
+    top:-40px;
+    font-size:28px;
+    animation:fall linear infinite;
+    cursor:pointer;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+/* Popup */
+
+.popup{
+    position:fixed;
+    bottom:30px;
+    background:white;
+    padding:14px 24px;
+    border-radius:20px;
+    font-size:1rem;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    animation:pop 0.4s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(0);}
+    to{transform:scale(1);}
+}
+</style>
+</head>
+
+<body onclick="startMusic()">
+
+<div class="container">
+    <h1>Happy Chocolate Day Sara 🍫</h1>
+
+    <div class="photo">
+        <img src="sara.jpg" alt="Sara">
+    </div>
+
+    <p class="subtitle">Tap the chocolates Sara 💖</p>
+
+    <button onclick="startMusic()">Play Music 🎵</button>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+function startMusic(){
+    music.play();
+}
+
+/* Messages */
+
+const messages = [
+"Sara, you're sweeter than every chocolate 🍫",
+"Sara, your smile is pure magic ✨",
+"Sara, today feels special because of you 💖",
+"Sara, you are sunshine in human form ☀️",
+"Sara, you deserve infinite happiness 🌸",
+"Sara, never stop being this beautiful 💕",
+"Sara, chocolates melt but you stay forever ❤️"
+];
+
+/* Chocolate Rain */
+
+function createChocolate(){
+    const choco = document.createElement("div");
+    choco.className="choco";
+    choco.innerHTML="🍫";
+    choco.style.left=Math.random()*100+"vw";
+    choco.style.animationDuration=(3+Math.random()*4)+"s";
+
+    choco.onclick = (e)=>{
+        e.stopPropagation();
+        showPopup();
+        choco.remove();
+    };
+
+    document.body.appendChild(choco);
+
+    setTimeout(()=>{
+        choco.remove();
+    },8000);
+}
+
+setInterval(createChocolate,350);
+
+function showPopup(){
+    const pop = document.createElement("div");
+    pop.className="popup";
+    pop.innerText = messages[Math.floor(Math.random()*messages.length)];
+    document.body.appendChild(pop);
+
+    setTimeout(()=>{
+        pop.remove();
+    },2300);
+}
+</script>
+
+</body>
+</html>
